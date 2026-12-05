@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timetable | UNEB UACE 2026 Candidate Support Portal</title>
+  <meta name="description" content="Sample UACE 2026 paper timetable for candidates and parents.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header-wrap">
+    <div class="site-header">
+      <h1>UNEB UACE 2026 Candidate Support Portal</h1>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="timetable.html" aria-current="page">Timetable</a></li>
+          <li><a href="helpdesk.html">Help Desk</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section aria-labelledby="timetable-heading">
+      <h2 id="timetable-heading">Paper Timetable</h2>
+      <p>This page shows when each paper is sat. Arrive at your centre well before the start time shown for your paper.</p>
+      <p>The table below is a sample timetable for the prototype. Always confirm your own dates and times with your school and on the official UNEB website. If something is unclear, send a question through the <a href="helpdesk.html">Help Desk</a>.</p>
+    </section>
+
+    <section aria-labelledby="table-heading">
+      <h2 id="table-heading">UACE 2026 papers</h2>
+      <div class="table-scroll">
+        <table>
+          <caption>Sample UACE 2026 paper timetable, 7 November to 5 December 2026</caption>
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Subject</th>
+              <th scope="col">Paper</th>
+              <th scope="col">Time</th>
+              <th scope="col">Duration</th>
+            </tr>
+          </thead>
+          <tbody>
+        <tr>
+          <td><time datetime="2026-11-07">Sat 7 Nov 2026</time></td>
+          <td>General Paper</td>
+          <td>Paper 1</td>
+          <td>9:00 AM</td>
+          <td>2 hours 30 minutes</td>
+        </tr>
+        <!-- rowspan="2": this date cell spans two rows because two papers are sat on the same day -->
+        <tr>
+          <td rowspan="2"><time datetime="2026-11-09">Mon 9 Nov 2026</time></td>
+          <td>Mathematics</td>
+          <td>Paper 1</td>
+          <td>9:00 AM</td>
+          <td>3 hours</td>
+        </tr>
+        <tr>
+          <td>Mathematics</td>
+          <td>Paper 2</td>
+          <td>2:00 PM</td>
+          <td>3 hours</td>
+        </tr>
+        <tr>
+          <td><time datetime="2026-11-11">Wed 11 Nov 2026</time></td>
+          <td>History</td>
+          <td>Paper 1</td>
+          <td>9:00 AM</td>
+          <td>3 hours</td>
+        </tr>
+        <tr>
+          <td><time datetime="2026-11-13">Fri 13 Nov 2026</time></td>
+          <td>Physics</td>
+          <td>Paper 1</td>
+          <td>9:00 AM</td>
+          <td>2 hours 30 minutes</td>
+        </tr>
+        <!-- colspan="2": this cell spans the Time and Duration columns because the centre sets the practical time -->
+        <tr>
+          <td><time datetime="2026-11-16">Mon 16 Nov 2026</time></td>
+          <td>Physics</td>
+          <td>Paper 3 (Practical)</td>
+          <td colspan="2">Set by the examination centre</td>
+        </tr>
+        <tr>
+          <td><time datetime="2026-11-18">Wed 18 Nov 2026</time></td>
+          <td>Biology</td>
+          <td>Paper 1</td>
+          <td>9:00 AM</td>
+          <td>2 hours 30 minutes</td>
+        </tr>
+        <tr>
+          <td><time datetime="2026-11-20">Fri 20 Nov 2026</time></td>
+          <td>Chemistry</td>
+          <td>Paper 1</td>
+          <td>9:00 AM</td>
+          <td>2 hours 30 minutes</td>
+        </tr>
+        <tr>
+          <td><time datetime="2026-11-23">Mon 23 Nov 2026</time></td>
+          <td>Economics</td>
+          <td>Paper 1</td>
+          <td>9:00 AM</td>
+          <td>3 hours</td>
+        </tr>
+        <tr>
+          <td><time datetime="2026-11-25">Wed 25 Nov 2026</time></td>
+          <td>Geography</td>
+          <td>Paper 1</td>
+          <td>9:00 AM</td>
+          <td>3 hours</td>
+        </tr>
+        <tr>
+          <td><time datetime="2026-11-27">Fri 27 Nov 2026</time></td>
+          <td>Subsidiary ICT</td>
+          <td>Paper 1</td>
+          <td>9:00 AM</td>
+          <td>2 hours</td>
+        </tr>
+        <tr>
+          <td><time datetime="2026-12-05">Sat 5 Dec 2026</time></td>
+          <td>Literature in English</td>
+          <td>Paper 1</td>
+          <td>9:00 AM</td>
+          <td>3 hours</td>
+        </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <h2>Contact the portal</h2>
+      <p>Telephone: +256 700 000 000<br>Email: helpdesk@portal.example</p>
+      <address>Physical address: Plot 1 Example Road, Kampala, Uganda</address>
+      <p>These contact details are placeholders for the prototype.</p>
+      <p><a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms and Conditions</a></p>
+      <p>&copy; 2026 UNEB UACE 2026 Candidate Support Portal. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

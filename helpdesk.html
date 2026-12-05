@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help Desk | UNEB UACE 2026 Candidate Support Portal</title>
+  <meta name="description" content="Send an enquiry to the UACE 2026 candidate support help desk.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header-wrap">
+    <div class="site-header">
+      <h1>UNEB UACE 2026 Candidate Support Portal</h1>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="timetable.html">Timetable</a></li>
+          <li><a href="helpdesk.html" aria-current="page">Help Desk</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section aria-labelledby="helpdesk-heading">
+      <h2 id="helpdesk-heading">Help Desk</h2>
+      <p>Use this form to ask about paper dates, what to carry into the examination room, or how to report malpractice. Candidates, parents and schools can all use it.</p>
+      <p>Fields marked with <span class="req">*</span> are required.</p>
+    </section>
+
+    <section aria-labelledby="form-heading">
+      <h2 id="form-heading">Enquiry form</h2>
+
+      <!--
+        The form has no server to send data to in this prototype.
+        To connect it later, replace action="#" with the address of the
+        script or service that receives enquiries.
+      -->
+      <form id="enquiry-form" action="#" method="post">
+
+        <div class="field">
+          <label for="fullname">Full name <span class="req">*</span></label>
+          <input type="text" id="fullname" name="fullname" autocomplete="name"
+                 minlength="3" maxlength="80" required>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address <span class="req">*</span></label>
+          <input type="email" id="email" name="email" autocomplete="email"
+                 maxlength="120" required>
+        </div>
+
+        <div class="field">
+          <label for="phone">
+            Telephone number
+            <span class="hint">Optional. Use the format 0700000000 or +256700000000.</span>
+          </label>
+          <!--
+            Telephone pattern: (\+256|0)[0-9]{9}
+            A Ugandan number is written either with the country code +256
+            or with a leading 0, followed by exactly 9 digits.
+          -->
+          <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel"
+                 pattern="(\+256|0)[0-9]{9}"
+                 title="Enter 0 or +256 followed by 9 digits, for example 0700000000"
+                 maxlength="13">
+        </div>
+
+        <div class="field">
+          <label for="indexno">
+            UACE index number
+            <span class="hint">Candidates only. Leave blank if you are a parent or a school. Format: U0123/045</span>
+          </label>
+          <!--
+            UACE index number pattern: U[0-9]{4}/[0-9]{3}
+            This is the pattern defined for this prototype. It means:
+              U         the capital letter U at the start
+              [0-9]{4}  exactly four digits for the centre number
+              /         a forward slash
+              [0-9]{3}  exactly three digits for the candidate number
+            Example that is accepted: U0123/045
+            Examples that are rejected: u0123/045, U123/045, U0123-045
+            Replace the pattern if the real UNEB format is different.
+          -->
+          <input type="text" id="indexno" name="indexno" autocomplete="off"
+                 pattern="U[0-9]{4}/[0-9]{3}"
+                 title="Use the capital letter U then 4 digits then a slash then 3 digits, for example U0123/045"
+                 placeholder="U0123/045" maxlength="9">
+        </div>
+
+        <div class="field">
+          <label for="district">District <span class="req">*</span></label>
+          <select id="district" name="district" required>
+            <option value="">Select a district</option>
+            <option value="Arua">Arua</option>
+            <option value="Gulu">Gulu</option>
+            <option value="Jinja">Jinja</option>
+            <option value="Kampala">Kampala</option>
+            <option value="Mbale">Mbale</option>
+            <option value="Mbarara">Mbarara</option>
+            <option value="Wakiso">Wakiso</option>
+          </select>
+        </div>
+
+        <fieldset>
+          <legend>Who is asking? <span class="req">*</span></legend>
+          <label><input type="radio" name="person_type" value="Candidate" required>Candidate</label>
+          <label><input type="radio" name="person_type" value="Parent" required>Parent</label>
+          <label><input type="radio" name="person_type" value="School" required>School</label>
+        </fieldset>
+
+        <fieldset id="topic-group">
+          <legend>Topic of the enquiry (choose at least one) <span class="req">*</span></legend>
+          <label><input type="checkbox" name="topic" value="Paper dates and times">Paper dates and times</label>
+          <label><input type="checkbox" name="topic" value="What to carry into the examination room">What to carry into the examination room</label>
+          <label><input type="checkbox" name="topic" value="Reporting malpractice">Reporting malpractice</label>
+          <label><input type="checkbox" name="topic" value="Other">Other</label>
+        </fieldset>
+
+        <div class="field">
+          <label for="message">Your message <span class="req">*</span></label>
+          <textarea id="message" name="message" rows="6" minlength="10" maxlength="1000" required></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit">Send enquiry</button>
+        </div>
+
+        <div id="form-status" class="form-status" role="status" tabindex="-1" hidden></div>
+      </form>
+    </section>
+
+    <section aria-labelledby="official-heading">
+      <h2 id="official-heading">Official UNEB website</h2>
+      <p>For official notices you can also visit the UNEB website. It opens in a new tab.</p>
+      <button type="button" class="secondary"
+              onclick="window.open('https://uneb.ac.ug', '_blank', 'noopener,noreferrer')">UNEB SITE</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <h2>Contact the portal</h2>
+      <p>Telephone: +256 700 000 000<br>Email: helpdesk@portal.example</p>
+      <address>Physical address: Plot 1 Example Road, Kampala, Uganda</address>
+      <p>These contact details are placeholders for the prototype.</p>
+      <p><a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms and Conditions</a></p>
+      <p>&copy; 2026 UNEB UACE 2026 Candidate Support Portal. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var form = document.getElementById('enquiry-form');
+      var boxes = form.querySelectorAll('input[name="topic"]');
+      var indexBox = document.getElementById('indexno');
+      var status = document.getElementById('form-status');
+
+      /* HTML cannot require one box out of a group, so this makes the first box invalid until one is ticked. */
+      function syncTopics() {
+        var any = Array.prototype.some.call(boxes, function (b) { return b.checked; });
+        boxes[0].setCustomValidity(any ? '' : 'Choose at least one topic.');
+      }
+      Array.prototype.forEach.call(boxes, function (b) {
+        b.addEventListener('change', syncTopics);
+      });
+      syncTopics();
+
+      /* The index number pattern needs a capital U, so typed letters are converted. */
+      indexBox.addEventListener('input', function () {
+        indexBox.value = indexBox.value.toUpperCase();
+      });
+
+      /* This runs only after the browser has accepted every required field. */
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        form.reset();
+        syncTopics();
+        status.textContent = 'Thank you. Your enquiry has been recorded in this prototype. It has not been sent to a server.';
+        status.hidden = false;
+        status.focus();
+      });
+    })();
+  </script>
+</body>
+</html>

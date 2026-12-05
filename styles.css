@@ -1,0 +1,174 @@
+/* UNEB UACE 2026 Candidate Support Portal: one stylesheet for all pages */
+
+/* Global styles: consistent font, background colour and heading colours */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #1c2430;
+  background-color: #f3f5f7;
+}
+
+h1, h2, h3 { color: #12355b; line-height: 1.25; }
+h2 { font-size: 1.5rem; margin: 0 0 0.75rem; }
+h3 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
+
+a { color: #0b5394; }
+a:hover { color: #073763; }
+
+/* Layout width shared by every page */
+.site-header, main, .site-footer .footer-inner {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Header and navigation */
+.site-header-wrap { background-color: #12355b; }
+.site-header { padding-top: 1rem; padding-bottom: 0; }
+.site-header h1 {
+  margin: 0 0 0.75rem;
+  font-size: 1.4rem;
+  color: #ffffff;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+nav li { margin: 0; }
+nav a {
+  display: block;
+  padding: 0.7rem 1rem;
+  color: #ffffff;
+  text-decoration: none;
+}
+nav a:hover { background-color: #2a6fa8; color: #ffffff; }
+nav a[aria-current="page"] {
+  background-color: #f3f5f7;
+  color: #12355b;
+  font-weight: bold;
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline: 3px solid #e6a100;
+  outline-offset: 2px;
+}
+
+/* Main content */
+main { padding-top: 1.5rem; padding-bottom: 2rem; }
+main section {
+  background-color: #ffffff;
+  border: 1px solid #c5ced8;
+  border-radius: 4px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+main section > p:last-child { margin-bottom: 0; }
+
+/* Lists. The square class is used for the carry list on the Home page */
+ol, ul.square-list { padding-left: 1.5rem; }
+ul.square-list { list-style-type: square; }
+
+/* Buttons: square corners, no pill shapes */
+button, .button {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.65rem 1.25rem;
+  border: 2px solid #12355b;
+  border-radius: 3px;
+  background-color: #12355b;
+  color: #ffffff;
+  cursor: pointer;
+}
+button:hover { background-color: #2a6fa8; border-color: #2a6fa8; }
+button.secondary { background-color: #ffffff; color: #12355b; }
+button.secondary:hover { background-color: #e3edf6; color: #12355b; border-color: #12355b; }
+
+/* Forms */
+.field { margin-bottom: 1.1rem; }
+label, legend { font-weight: bold; }
+.hint { display: block; font-weight: normal; font-size: 0.9rem; color: #46515f; }
+.req { color: #a61b1b; }
+
+input[type="text"], input[type="email"], input[type="tel"],
+select, textarea {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  margin-top: 0.3rem;
+  padding: 0.55rem 0.6rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: #1c2430;
+  background-color: #ffffff;
+  border: 1px solid #5d6b7c;
+  border-radius: 3px;
+}
+textarea { max-width: 100%; resize: vertical; }
+input:user-invalid, select:user-invalid, textarea:user-invalid { border-color: #a61b1b; }
+
+fieldset {
+  margin: 0 0 1.1rem;
+  padding: 0.75rem 1rem 0.5rem;
+  border: 1px solid #8a97a8;
+  border-radius: 3px;
+}
+fieldset label { display: block; font-weight: normal; margin-bottom: 0.4rem; }
+fieldset input { margin-right: 0.5rem; }
+
+.form-actions { margin-top: 1.25rem; }
+.form-status {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 5px solid #1b6e3c;
+  background-color: #e6f3ea;
+}
+
+/* Tables (used on timetable.html) */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 2px solid #12355b;
+}
+caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: bold;
+  padding: 0.5rem 0;
+  color: #12355b;
+}
+th, td {
+  border: 1px solid #7a8da3;
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+}
+thead th { background-color: #12355b; color: #ffffff; font-weight: bold; }
+tbody tr:nth-child(even) { background-color: #e8eef5; }
+tbody tr:nth-child(odd) { background-color: #ffffff; }
+.table-scroll { overflow-x: auto; }
+
+/* Footer */
+.site-footer {
+  background-color: #12355b;
+  color: #ffffff;
+  padding: 1.5rem 0;
+}
+.site-footer h2 { color: #ffffff; font-size: 1.1rem; margin-bottom: 0.5rem; }
+.site-footer p, .site-footer address { margin: 0 0 0.5rem; font-style: normal; }
+.site-footer a { color: #cfe3f5; }
+.site-footer a:hover { color: #ffffff; }
+
+@media (max-width: 36rem) {
+  .site-header h1 { font-size: 1.2rem; }
+  nav a { padding: 0.6rem 0.75rem; }
+}
